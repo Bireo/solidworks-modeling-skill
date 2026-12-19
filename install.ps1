@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     One-click complete installer for solidworks-modeling Agent Skill.
 .DESCRIPTION
