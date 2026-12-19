@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="6-Gate Deterministic SolidWorks Pipeline">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="220" rx="12" fill="url(#pbg)" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="28" y="32" fill="#94A3B8" font-family="Consolas, monospace" font-size="11.5" letter-spacing="1.4">
+    STRICT 6-GATE EXECUTION PIPELINE  ·  FAIL AT ANY GATE = STOP &amp; FIX BEFORE ADVANCING
+  </text>
+
+  <!-- Gate 0 -->
+  <g transform="translate(24, 52)">
+    <rect width="172" height="142" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+    <rect width="172" height="28" rx="8" fill="#0C2D48"/>
+    <text x="12" y="19" fill="#38BDF8" font-family="Consolas, monospace" font-size="12" font-weight="700">GATE 0 · ALIGN</text>
+    <text x="12" y="52" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700">Interactive Interview</text>
+    <text x="12" y="74" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Probe SW &amp; Templates</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Decompose Specs</text>
+    <text x="12" y="110" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• ask_question Branching</text>
+    <text x="12" y="128" fill="#38BDF8" font-family="Consolas, monospace" font-size="10.5">BLOCKED UNTIL ALIGNED</text>
+  </g>
+  <line x1="196" y1="123" x2="218" y2="123" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Gate 1 -->
+  <g transform="translate(222, 52)">
+    <rect width="172" height="142" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="1.5"/>
+    <rect width="172" height="28" rx="8" fill="#063B2C"/>
+    <text x="12" y="19" fill="#34D399" font-family="Consolas, monospace" font-size="12" font-weight="700">GATE 1 · PARTS</text>
+    <text x="12" y="52" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700">100% Defined Sketch</text>
+    <text x="12" y="74" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• sgSAMELENGTH Equal</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• m2s_pt Face Transform</text>
+    <text x="12" y="110" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Edge-Based Heights</text>
+    <text x="12" y="128" fill="#34D399" font-family="Consolas, monospace" font-size="10.5">ConstrainedStatus == 3</text>
+  </g>
+  <line x1="394" y1="123" x2="416" y2="123" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Gate 2 -->
+  <g transform="translate(420, 52)">
+    <rect width="172" height="142" rx="8" fill="#0F172A" stroke="#A78BFA" stroke-width="1.5"/>
+    <rect width="172" height="28" rx="8" fill="#281C4D"/>
+    <text x="12" y="19" fill="#C4B5FD" font-family="Consolas, monospace" font-size="12" font-weight="700">GATE 2 · ANTI-AI</text>
+    <text x="12" y="52" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700">Human Desensitize</text>
+    <text x="12" y="74" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Origin &amp; Symmetry</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Shared Repeat Files</text>
+    <text x="12" y="110" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Localized Mate Names</text>
+    <text x="12" y="128" fill="#C4B5FD" font-family="Consolas, monospace" font-size="10.5">ZERO AI ARTIFACTS</text>
+  </g>
+  <line x1="592" y1="123" x2="614" y2="123" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Gate 3 -->
+  <g transform="translate(618, 52)">
+    <rect width="172" height="142" rx="8" fill="#0F172A" stroke="#60A5FA" stroke-width="1.5"/>
+    <rect width="172" height="28" rx="8" fill="#132B54"/>
+    <text x="12" y="19" fill="#93C5FD" font-family="Consolas, monospace" font-size="12" font-weight="700">GATE 3 · MOTION</text>
+    <text x="12" y="52" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700">Drag &amp; Interference</text>
+    <text x="12" y="74" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Mates status==1 / 0 err</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• DragOperator 1mm Step</text>
+    <text x="12" y="110" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Hard Over-Travel Stop</text>
+    <text x="12" y="128" fill="#93C5FD" font-family="Consolas, monospace" font-size="10.5">INTERFERENCES == 0</text>
+  </g>
+  <line x1="790" y1="123" x2="812" y2="123" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Gate 4 -->
+  <g transform="translate(816, 52)">
+    <rect width="172" height="142" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.5"/>
+    <rect width="172" height="28" rx="8" fill="#42300A"/>
+    <text x="12" y="19" fill="#FCD34D" font-family="Consolas, monospace" font-size="12" font-weight="700">GATE 4 · GB DRW</text>
+    <text x="12" y="52" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700">Visual PNG Audit</text>
+    <text x="12" y="74" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• A3 First-Angle 1:1</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Bottom-Up GB BOM</text>
+    <text x="12" y="110" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Zero-Cross Balloons</text>
+    <text x="12" y="128" fill="#FCD34D" font-family="Consolas, monospace" font-size="10.5">INSPECT PNG VIA EYE</text>
+  </g>
+  <line x1="988" y1="123" x2="1010" y2="123" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Gate 5 -->
+  <g transform="translate(1014, 52)">
+    <rect width="162" height="142" rx="8" fill="#0F172A" stroke="#F472B6" stroke-width="1.5"/>
+    <rect width="162" height="28" rx="8" fill="#4A1535"/>
+    <text x="12" y="19" fill="#F9A8D4" font-family="Consolas, monospace" font-size="12" font-weight="700">GATE 5 · PACK</text>
+    <text x="12" y="52" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700">Prompt &amp; Verify</text>
+    <text x="12" y="74" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Ask Format + Path</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Default: D:\装配</text>
+    <text x="12" y="110" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11">• Zero ~$ Lock Files</text>
+    <text x="12" y="128" fill="#F9A8D4" font-family="Consolas, monospace" font-size="10.5">100% PORTABLE ZIP</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+~$*.SLD*
+*.SLDPRT
+*.SLDASM
+*.SLDDRW
+*.zip
+.DS_Store
+Thumbs.db
