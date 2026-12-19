@@ -11,7 +11,6 @@
 .EXAMPLE
     .\install.ps1 -Target all
 #>
-[CmdletBinding()]
 param(
     [ValidateSet("antigravity", "claude", "codex", "cursor", "workspace", "all")]
     [string]$Target = "antigravity",
