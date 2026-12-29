@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python sources
+        run: |
+          python -m py_compile install.py skills/solidworks-modeling/scripts/sw_kit.py examples/quickstart_part_check.py
+
+      - name: Verify skill structure, SVGs, and README links
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          required_files = [
+              "skills/solidworks-modeling/SKILL.md",
+              "skills/solidworks-modeling/scripts/sw_kit.py",
+              "skills/solidworks-modeling/references/pitfalls.md",
+              "install.ps1",
+              "install.py",
+              "README.md",
+              "README_zh.md",
+              "assets/hero-banner.svg",
+              "assets/hero-banner-light.svg",
+              "assets/pipeline-gates.svg",
+              "assets/pipeline-gates-light.svg",
+          ]
+
+          missing = [p for p in required_files if not os.path.isfile(p)]
+          if missing:
+              print("Missing required files:", missing, file=sys.stderr)
+              sys.exit(1)
+
+          for svg_path in sorted(Path("assets").glob("*.svg")):
+              ET.parse(svg_path)
+
+          link_re = re.compile(
+              r'(?:\[[^\]]*\]\(([^)]+)\))|(?:(?:href|src|srcset)="([^"]+)")'
+          )
+
+          broken = []
+          for doc in ("README.md", "README_zh.md"):
+              text = Path(doc).read_text(encoding="utf-8")
+              base_dir = Path(doc).parent
+              for md_target, html_target in link_re.findall(text):
+                  raw = (md_target or html_target).strip().split()[0]
+                  if not raw or raw.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  rel = raw.split("#", 1)[0].split("?", 1)[0]
+                  if not rel:
+                      continue
+                  resolved = (base_dir / rel).resolve()
+                  if not resolved.exists():
+                      broken.append((doc, raw))
+
+          if broken:
+              print("Broken relative links:", broken, file=sys.stderr)
+              sys.exit(1)
+
+          print("All structure, SVG, and relative link checks passed.")
+          PY

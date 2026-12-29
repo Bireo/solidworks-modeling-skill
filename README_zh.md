@@ -1,106 +1,222 @@
 <div align="center">
 
-<img src="./assets/hero-banner.svg" alt="solidworks-modeling skill banner" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-banner.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-banner-light.svg" />
+  <img src="./assets/hero-banner.svg" alt="solidworks-modeling skill banner" width="100%" />
+</picture>
 
 <p>
-  <a href="./README.md"><strong>English</strong></a> ·
-  <a href="./README_zh.md"><strong>简体中文</strong></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/English-475569?style=flat-square" alt="English" /></a>
+  <a href="./README_zh.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0284C7?style=flat-square" alt="简体中文" /></a>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/SolidWorks-2020--2026_COM-0284C7?style=flat-square&logo=dassaultsystemes&logoColor=white" alt="SolidWorks COM" />
-  <img src="https://img.shields.io/badge/国标规范-GB%2FT_4458_%C2%B7_10609.2-10B981?style=flat-square" alt="GB Standards" />
-  <img src="https://img.shields.io/badge/强制门禁-6_大硬性验收-6366F1?style=flat-square" alt="6 Mandatory Gates" />
-  <img src="https://img.shields.io/badge/Python-3.10%2B_%C2%B7_pywin32-F59E0B?style=flat-square&logo=python&logoColor=white" alt="Python pywin32" />
-  <img src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square" alt="MIT License" />
+  <a href="https://github.com/Bireo/solidworks-modeling-skill/releases"><img src="https://img.shields.io/github/v/release/Bireo/solidworks-modeling-skill?style=flat-square&label=Release&color=0284C7" alt="Latest Release" /></a>
+  <a href="https://github.com/Bireo/solidworks-modeling-skill/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Bireo/solidworks-modeling-skill/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
+  <img src="https://img.shields.io/badge/SolidWorks-2020--2026_COM-0369A1?style=flat-square" alt="SolidWorks 2020-2026 COM" />
+  <img src="https://img.shields.io/badge/GB%2FT-4458_%C2%B7_10609.2-059669?style=flat-square" alt="GB/T 4458 与 10609.2" />
+  <img src="https://img.shields.io/badge/%E5%BC%BA%E5%88%B6%E9%97%A8%E7%A6%81-6_%E9%A1%B9-4F46E5?style=flat-square" alt="6 项强制门禁" />
+  <img src="https://img.shields.io/badge/Python-3.10%2B-D97706?style=flat-square" alt="Python 3.10+" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" /></a>
 </p>
 
-**高标准 SolidWorks 全流程建模 Agent Skill 与确定性 Python COM 工具箱（`sw_kit.py`）。通过全英文强指令 SOP + 6 大不可跳过强制门禁 + 12 项底层 COM 避坑封装，让任意级别模型都能稳定交付 100% 完全定义真人风格草图、真物理拖动零干涉装配体、国标 GB/T 4458 工程图与异地可打开便携压缩包。**
+<p>
+  面向 SolidWorks 2020–2026 的 Agent Skill 与确定性 <code>pywin32</code> COM 工具库（<code>sw_kit.py</code>）。<br />
+  通过 6 项硬性验收门禁，约束模型稳定产出 100% 完全定义草图、经 <code>IDragOperator</code> 实测的限位装配体、GB/T 4458 与 10609.2 A3 工程图及异地可打开压缩包。
+</p>
+
+<p>
+  <a href="#安装">安装</a> ·
+  <a href="#6-项强制门禁">6 项强制门禁</a> ·
+  <a href="#普通-llm-与-solidworks-modeling-对比">效果对比</a> ·
+  <a href="#sw_kitpy-参考">sw_kit.py</a> ·
+  <a href="#已解决的-12-个-com-陷阱">12 个 COM 陷阱</a> ·
+  <a href="#仓库结构">仓库结构</a> ·
+  <a href="#运行要求">运行要求</a>
+</p>
 
 </div>
 
 ---
 
-## 一键安装完整版（4 种方式任选）
+## 安装
 
-以下所有方式均安装**完整版技能包**（`SKILL.md` + `scripts/sw_kit.py` + `references/pitfalls.md`）：
+以下三种方式均会安装完整技能目录（`SKILL.md`、`scripts/sw_kit.py`、`references/pitfalls.md`）。
 
-### 方式一 · 模型一句话指令一键安装（最推荐）
+### 1. Agent 对话指令安装（Antigravity / Claude Code / Codex / Cursor）
 
-直接把下面这句话发给 **Antigravity / Claude Code / Codex / Cursor**，AI 自动拉取、部署、装依赖并自检：
+直接发送给当前使用的 AI 编程客户端：
 
 ```text
-请从 https://github.com/Bireo/solidworks-modeling-skill 一键安装完整版 solidworks-modeling skill 到全局目录（执行 install.ps1 或 install.py），并运行 sw_kit.probe_environment() 完成环境自检。
+请从 https://github.com/Bireo/solidworks-modeling-skill 安装完整版 solidworks-modeling skill 到全局目录（运行 install.ps1 或 install.py），并执行 sw_kit.probe_environment() 完成环境探测。
 ```
 
-### 方式二 · Windows PowerShell 一行命令安装
+### 2. Windows PowerShell 一行命令
 
 ```powershell
-# 默认安装到 Antigravity 全局技能目录 (~/.gemini/config/skills/solidworks-modeling) 并自动检查 pywin32 与 SW COM
+# 安装到 Antigravity 全局目录 (~/.gemini/config/skills/solidworks-modeling) 并检查 pywin32 与 COM
 irm https://raw.githubusercontent.com/Bireo/solidworks-modeling-skill/main/install.ps1 | iex
 ```
 
-一次性安装到**全部主流 AI 客户端**（Antigravity + Claude Code + Codex + Cursor）：
+一次性安装到全部支持的客户端目录（`Antigravity`、`Claude Code`、`Codex`、`Cursor`）：
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Bireo/solidworks-modeling-skill/main/install.ps1))) -Target all
 ```
 
-### 方式三 · Agent Skills CLI / 离线压缩包安装
+### 3. Agent Skills CLI 或 Python 离线安装
 
 ```bash
-# Agent Skills 生态命令行
+# Agent Skills CLI
 npx skills add Bireo/solidworks-modeling-skill
 
-# 或解压 Release 离线包后运行
+# 本地克隆或解压 Release 归档后运行
 python install.py --target all --probe
+```
+
+安装完成后，运行 [`examples/quickstart_part_check.py`](./examples/quickstart_part_check.py) 验证 SolidWorks COM 连接、国标模板、材料库与明细表模板：
+
+```powershell
+python examples/quickstart_part_check.py
 ```
 
 ---
 
-## 核心架构：6 大不可跳过硬性质量门禁
+## 6 项强制门禁
 
-<img src="./assets/pipeline-gates.svg" alt="6-Gate SolidWorks Pipeline" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-gates.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-gates-light.svg" />
+  <img src="./assets/pipeline-gates.svg" alt="6 项强制门禁流水线" width="100%" />
+</picture>
 
-本 Skill 将 `SKILL.md` 以**全英文强指令**撰写以最大化低级模型遵循准确率，同时将所有易错底层逻辑下沉到 `scripts/sw_kit.py`，形成严密的 **6 门禁闭环**：
+每个阶段必须通过对应自动校验，否则阻断进入下一阶段：
 
-| 门禁 | 触发时机 | 硬性验收指标（任一不通过即阻断返工） | 自动化执行器 |
+| 门禁 | 阶段 | 验收契约 | 自动执行器 |
 | :--- | :--- | :--- | :--- |
-| **Gate 0** | 充分理解需求后、动笔前 | **强制交互式追问访谈**：完整拆解图纸并探测本机模板后，必须调用 `ask_question` 逐分支与用户对齐交付范围、可选工艺、标题栏署名、打包格式与路径，未对齐禁止建第一个零件。 | `SKILL.md` Phase 0 + `probe_environment()` |
-| **Gate 1** | 每个 `.SLDPRT` 完成 | **零容忍草图完全定义**：全部草图严格满足 `ConstrainedStatus == 3`（全黑无 `(-)` 欠定义）、特征错误码 = `0`、包围盒/孔坐标/孔径/体积误差 `< 0.01 mm`。 | `sw_kit.check_part_health()` |
-| **Gate 2** | 全流程贯穿 | **全程真人化脱敏（零 AI 味）**：原点中心矩形、构造矩形/中心线对称、`sgSAMELENGTH` 相等约束、底边模型边线垂直标高、重复件共用同一 `.SLDPRT`、配合名本地化（`限制距离1`）、工程图纯数字阶梯标注。 | `SKILL.md` + `sw_kit.py` |
-| **Gate 3** | `.SLDASM` 装配完成 | **物理拖动与零干涉实测**：配合 0 错 0 警告、实体干涉 = `0`；调用 `IDragOperator` 以 `1 mm` 步进实测双向极限超程阻挡（`blocked == True`）与非自由度方向 `0.00 mm` 漂移，测试后复归标准中点位保存。 | `check_mate_errors()` + `check_interferences()` + `drag_component_steps()` |
-| **Gate 4** | `.SLDDRW` 出图完成 | **国标工程图 + PNG 视觉自检**：严格遵循 **GB/T 4458**（A3 横向第一角 1:1 三视图 + 隐藏线 + 中心线 + 无交叉序号）与 **GB/T 10609.2**（表头在下、自下而上紧贴标题栏、绑定国标材料牌号）；**强制导出 PNG 并用 `read_file` 目视复核**。 | `setup_gb_bom()` + `add_balloon_at_point()` + PNG 视觉复核 |
-| **Gate 5** | 最终打包交付前 | **双必问 + 锁文件清零 + 异地便携实测**：打包前**必须询问打包格式与保存路径（未回答默认自动创建并保存到 `D:\装配`）**；关闭全部文档确认 `~$` 锁文件 = 0；解压到异地临时目录实测 `GetDependencies2` 100% 同目录解析且 `err == 0`。 | `resolve_output_dir()` + `pack_and_verify_portability()` |
+| **Gate 0** | 建模前对齐 | 拆解图纸与尺寸规格，探测本机模板，并通过分步 `ask_question` 交互访谈锁定交付范围、可选工艺、标题栏信息、打包格式与保存路径，对齐前禁止建第一个文件。 | `SKILL.md` Phase 0 + `probe_environment()` |
+| **Gate 1** | 零件建模 | 全部草图满足 `ConstrainedStatus == 3`（全黑完全定义，零 `(-)` 欠定义），所有特征 `GetErrorCode2 == 0`，包围盒、孔位坐标、孔径与体积误差在 `0.01 mm` 以内。 | `sw_kit.check_part_health()` |
+| **Gate 2** | 全流程规范 | 工程建模规范：原点中心矩形、构造对称几何、`sgSAMELENGTH` 相等约束、底边模型边线垂直标高、重复件共用同一 `.SLDPRT`、配合名本地化（`限制距离1`）、工程图纯数字标注。 | `SKILL.md` + `sw_kit.py` |
+| **Gate 3** | 物理装配 | 配合 0 错误 0 警告、实体干涉 = `0`；通过 `IDragOperator` 按 `1 mm` 步进拖动实测双向限位均触发超程阻挡（`blocked == True`），且非自由度轴漂移为 `0.00 mm`。 | `check_mate_errors()` + `check_interferences()` + `drag_component_steps()` |
+| **Gate 4** | 国标工程图 | 遵循 **GB/T 4458**（A3 横向第一角投影、锁定 `1:1` 比例、隐藏线、中心线、零交叉序号）与 **GB/T 10609.2**（表头在下、紧贴标题栏自下而上生长的明细表、国标材料牌号），导出 PNG 并逐项目视复核。 | `setup_gb_bom()` + `add_balloon_at_point()` + PNG 目视检查 |
+| **Gate 5** | 便携打包 | 打包前询问格式与保存路径（未指定时自动创建并默认保存到 `D:\装配`）；关闭全部文档确保 `~$` 锁文件 = `0`，仅归档干净 CAD 文件，解压至独立临时目录并断言 `GetDependencies2` 100% 本地解析（`err == 0`）。 | `resolve_output_dir()` + `pack_and_verify_portability()` |
+
+> [!TIP]
+> **为什么中小型模型也能稳定执行：** `SKILL.md` 采用结构化、编号明确的英文强指令编写，而所有易出错的 COM 调度、坐标变换矩阵与验收逻辑均下沉在 `sw_kit.py` 中。模型只需调用已验证的 Python 函数，不再凭记忆拼写易错的 `pywin32` 底层接口。
 
 ---
 
-## 工程效果对比：普通 AI 盲写 vs `solidworks-modeling`
+## 普通 LLM 与 solidworks-modeling 对比
 
-| 维度 | 普通 AI 直接调用 API | 使用 `solidworks-modeling` Skill |
+| 维度 | 普通 LLM 直接写 COM 脚本 | `solidworks-modeling` |
 | :--- | :--- | :--- |
-| **草图质量** | 大量蓝色欠定义线（`Status=2`）、硬坐标画圆、`sgEQUAL` 静默失效 | **100% 全黑完全定义（`Status=3`）**、构造对称、`sgSAMELENGTH`、底边垂直标高 |
-| **模型面草图** | 非基准面画孔极易轴向打反或镜像错位 | `m2s_pt()` / `m2s_vec()` 16 元矩阵精确映射局部轴向 |
-| **装配运动** | 假固定或 `LimitDistance1` 英文露馅、未测真实极限阻挡 | 真 1-DOF 物理配合、中文本地化 `限制距离1`、`IDragOperator` 1 mm 步进双端阻挡 + 0 干涉 |
-| **国标工程图** | 视图被自动缩成 1:2、序号压字交叉、材料显示英文库名 | 锁死 1:1 第一角三视图、链式坐标拾边、零交叉序号、自下而上国标明细表（`Q235 / 45 钢 / 6061 铝合金`）、PNG 目视把关 |
-| **交付可靠性** | 残留 `~$` 锁文件、混入脚本、换电脑打开引用断裂 | 零锁文件干净归档 + 异地临时目录解压打开 100% 同目录解析实测 |
+| **草图定义度** | 大量蓝色欠定义线条（`ConstrainedStatus == 2`）、硬编码坐标、`sgEQUAL` 静默失效 | 每张草图强制验收 `ConstrainedStatus == 3`，使用构造对称、`sgSAMELENGTH` 与底边标高 |
+| **非基准面草图** | 在模型实体平面打孔时极易轴向翻转或坐标系错位 | 使用 `m2s_pt()` / `m2s_vec()` 基于 16 元 `ModelToSketchTransform` 精确映射 |
+| **装配运动与限位** | 固定假配合或未验证的英文 `LimitDistance1`，拖动时穿透或卡死 | 真 1-DOF 配合并本地化为 `限制距离1`，经 `IDragOperator` `1 mm` 步进限位与零干涉实测 |
+| **二维工程图** | 视图被自动缩为 `1:2`、旋转件拾边失败、`AutoBalloon` 引线交叉压字、英文材料库名 | 锁死 `1:1` 第一角视图、链式 `asm_xform -> view_xform` 拾边、零交叉序号、自下而上国标明细表（`Q235` / `45 钢` / `6061 铝合金`）与 PNG 视觉复核 |
+| **归档便携性** | 残留 `~$` 锁文件、夹杂临时 `.py` 脚本、换机打开装配体引用断裂 | 零锁文件平铺归档 + 跨目录解压 `GetDependencies2` 便携性自动断言 |
+| **COM 稳定性** | 频繁触发 `pywin32` 0 参 `CDispatch`、`VARIANT` 空指针或尺寸弹窗阻塞 | 12 项已知 SolidWorks COM 陷阱已全部封装于 `sw_kit.py` |
 
 ---
 
-## `sw_kit.py` 核心函数速查
+## sw_kit.py 参考
 
-完整源码见 [`skills/solidworks-modeling/scripts/sw_kit.py`](./skills/solidworks-modeling/scripts/sw_kit.py)，全部避坑细节见 [`skills/solidworks-modeling/references/pitfalls.md`](./skills/solidworks-modeling/references/pitfalls.md)：
+[`skills/solidworks-modeling/scripts/sw_kit.py`](./skills/solidworks-modeling/scripts/sw_kit.py) 按 5 个模块提供 35 个常用封装：COM 桥接、草图与 Gate 1、装配与 Gate 3、国标工程图与 Gate 4、打包与 Gate 5。
 
-- **COM 桥接**：`get_sw()`、`cv()`、`vt_nothing()`、`sw_array()`、`probe_environment()`、`disable_dim_popup()`、`restore_dim_popup()`
-- **零件与草图门禁**：`m2s_pt()`、`m2s_vec()`、`hv_constraint()`、`select_origin()`、`select_face_by_normal_and_coord()`、`select_bottom_edge_of_face()`、`set_circles_equal()`、`set_material_and_props()`、`check_part_health()`、`save_part_iso()`
-- **装配与拖动门禁**：`set_transform()`、`find_planar_face()`、`find_cyl_face()`、`add_mate()`、`localize_limit_mate_names()`、`check_mate_errors()`、`check_interferences()`、`drag_component_steps()`
-- **国标工程图门禁**：`get_asm_xforms()`、`m2v_pt()`、`get_view_edges_in_sheet()`、`pick_line_edge()`、`pick_circle_edge()`、`add_drw_dim()`、`setup_gb_bom()`、`add_balloon_at_point()`
-- **打包与便携门禁**：`resolve_output_dir()`（默认 `D:\装配`）、`pack_and_verify_portability()`
+<details>
+<summary>展开按模块查看全部函数参考表</summary>
+
+| 模块 | 函数清单 | 作用 |
+| :--- | :--- | :--- |
+| **COM 桥接** | `get_sw()`, `cv()`, `vt_nothing()`, `sw_array()`, `probe_environment()`, `disable_dim_popup()`, `restore_dim_popup()` | 解决 `pywin32` 0 参 `CDispatch` 差异、`VT_DISPATCH` 空对象传参、尺寸输入弹窗阻塞与本机模板探测 |
+| **草图与 Gate 1** | `m2s_pt()`, `m2s_vec()`, `hv_constraint()`, `select_origin()`, `select_face_by_normal_and_coord()`, `select_bottom_edge_of_face()`, `set_circles_equal()`, `set_material_and_props()`, `check_part_health()`, `save_part_iso()` | 保障草图 `ConstrainedStatus == 3`、实体面局部坐标精确映射、`sgSAMELENGTH` 约束与零件几何验收 |
+| **装配与 Gate 3** | `set_transform()`, `find_planar_face()`, `find_cyl_face()`, `add_mate()`, `localize_limit_mate_names()`, `check_mate_errors()`, `check_interferences()`, `drag_component_steps()` | 确定性拾面、`AddMate5` 的 `status == 1` 校验、干涉检查与 `IDragOperator` 步进拖动限位实测 |
+| **国标工程图与 Gate 4** | `get_asm_xforms()`, `m2v_pt()`, `get_view_edges_in_sheet()`, `pick_line_edge()`, `pick_circle_edge()`, `add_drw_dim()`, `setup_gb_bom()`, `add_balloon_at_point()` | 链式世界坐标到图纸坐标映射、GB/T 10609.2 自下而上明细表与零交叉 GB/T 4458.2 零件序号 |
+| **打包与 Gate 5** | `resolve_output_dir()`, `pack_and_verify_portability()` | 解析输出路径（默认 `D:\装配`）、校验零 `~$` 锁文件、归档交付物并执行跨目录解压依赖校验 |
+
+</details>
 
 ---
 
-## 运行环境要求
+## 已解决的 12 个 COM 陷阱
+
+全部 12 项底层故障机理与 API 说明详见 [`skills/solidworks-modeling/references/pitfalls.md`](./skills/solidworks-modeling/references/pitfalls.md)，并在 `sw_kit.py` 中默认规避。
+
+<details>
+<summary>展开查看全部 12 个 SolidWorks COM 陷阱</summary>
+
+1. **0 参 COM 调度崩溃**：`pywin32` 晚绑定对属性与无参 `CDispatch` 方法返回行为不一致，统一通过 `cv(obj, attr)` 调用。
+2. **尺寸输入弹窗阻塞**：必须在 `try/finally` 中临时关闭 `swInputDimValOnCreate`（`toggle = 10`），避免模态弹窗卡死自动化脚本。
+3. **`sgEQUAL` 静默失效**：SolidWorks API 要求对等径圆和等长线段使用 `"sgSAMELENGTH"` 而非 `"sgEQUAL"`。
+4. **实体面中心矩形漂移**：在非基准平面创建中心矩形时，需将中心草图点与 `"Point1@原点"` 建立 `sgCOINCIDENT` 重合约束。
+5. **模型面局部坐标系旋转**：禁止凭经验猜测模型面草图轴向，必须通过 `ModelToSketchTransform`（`m2s_pt()` / `m2s_vec()`）转换。
+6. **斜向高度标注意外 `Status == 5`**：标注竖直高度必须拾取水平底边模型边线，不能用点到原点直接标高。
+7. **配合返回码语义反转**：`AddMate5` 返回 `1` 表示 `swAddMateError_NoError`，返回 `0` 反而代表未知错误。
+8. **`Select4` 参数个数不一致**：`IEntity.Select4` 接收 2 个参数，`IComponent2.Select4` 接收 3 个参数。
+9. **限位配合被硬设矩阵绕过**：只有增量模式 `IDragOperator`（`DragMode=2`, `UseAbsoluteTransform=False`）才能验证真实求解器限位阻挡。
+10. **工程图视图自动缩比**：必须在创建全部视图*之后*重新执行 `sh.SetScale(1, 1)` 并设置 `UseSheetScale = True`。
+11. **工程图组件变换矩阵为 `None`**：应从装配体 `asm.GetComponents(False)` 读取真实 `Transform2`，而非依赖 `view.GetVisibleComponents()`。
+12. **圆柱光轴序号引线乱飞**：在光轴外露图纸坐标处拾取 `SILHOUETTE`（类型 `3`）轮廓边，保证引线短直且不交叉。
+
+</details>
+
+---
+
+## 仓库结构
+
+```text
+solidworks-modeling-skill/
+├── README.md                                 # 英文主文档
+├── README_zh.md                              # 中文文档（简体中文）
+├── LICENSE                                   # MIT 许可证
+├── CONTRIBUTING.md                           # 贡献与本地校验指南
+├── SECURITY.md                               # 安全与本地 COM 执行说明
+├── CODE_OF_CONDUCT.md                        # 行为准则（Contributor Covenant v2.1）
+├── install.ps1                               # Windows PowerShell 安装脚本
+├── install.py                                # 跨客户端 Python 安装与探测脚本
+├── .github/
+│   ├── workflows/ci.yml                      # 语法、目录结构、SVG 与链接检查
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── ISSUE_TEMPLATE/
+├── assets/
+│   ├── hero-banner.svg                       # 头图（深色主题）
+│   ├── hero-banner-light.svg                 # 头图（浅色主题）
+│   ├── pipeline-gates.svg                    # 6 门禁流程图（深色主题）
+│   └── pipeline-gates-light.svg              # 6 门禁流程图（浅色主题）
+├── examples/
+│   └── quickstart_part_check.py              # 安装后最小环境探测示例
+└── skills/
+    └── solidworks-modeling/                  # Agent Skills 标准发现目录
+        ├── SKILL.md                          # 英文强指令 6 门禁 SOP
+        ├── scripts/
+        │   └── sw_kit.py                     # SolidWorks COM 工具库
+        └── references/
+            └── pitfalls.md                   # 12 项 COM 陷阱与国标制图清单
+```
+
+---
+
+## 运行要求
 
 - **操作系统**：Windows 10 / 11
-- **CAD 软件**：SOLIDWORKS 2020–2026（已于 SOLIDWORKS 2026 / Rev 34.0.0 国标模板全流程实测）
-- **Python 环境**：Python 3.10+ 与 `pywin32`（`install.ps1` / `install.py` 自动检测并补装）
+- **CAD 软件**：SOLIDWORKS 2020–2026（已于 SOLIDWORKS 2026 / Rev 34.0.0 国标模板完成实测）
+- **Python 环境**：Python 3.10+ 与 `pywin32`（由 `install.ps1` / `install.py` 自动检测并安装）
+
+---
+
+## Star History
+
+<div align="center">
+  <a href="https://www.star-history.com/#Bireo/solidworks-modeling-skill&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Bireo/solidworks-modeling-skill&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Bireo/solidworks-modeling-skill&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Bireo/solidworks-modeling-skill&type=Date" width="100%" />
+    </picture>
+  </a>
+</div>
+
+---
+
+更多项目：[github.com/Bireo](https://github.com/Bireo) · [贡献指南](./CONTRIBUTING.md) · [安全策略](./SECURITY.md) · [MIT 许可证](./LICENSE)

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="SolidWorks Modeling Skill Hero Banner (Light)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="accentSoft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#CBD5E1" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+    <pattern id="gridMajor" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#94A3B8" stroke-width="0.9" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Base CAD Canvas -->
+  <rect width="1200" height="340" rx="14" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="14" fill="url(#grid)"/>
+  <rect width="1200" height="340" rx="14" fill="url(#gridMajor)"/>
+  <rect x="14" y="14" width="1172" height="312" rx="8" fill="none" stroke="#0284C7" stroke-opacity="0.32" stroke-width="1.2"/>
+
+  <!-- Top Technical Frame Header -->
+  <text x="38" y="42" fill="#475569" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11" letter-spacing="1.6">
+    CAD AUTOMATION SKILL  //  GB/T 4458 · GB/T 10609.2  //  SOLIDWORKS COM (PYWIN32)
+  </text>
+  <text x="1162" y="42" text-anchor="end" fill="#0284C7" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11" font-weight="600" letter-spacing="1.2">
+    REV 1.0 · 6 HARD GATES
+  </text>
+  <line x1="36" y1="54" x2="1164" y2="54" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Left Title Block -->
+  <g transform="translate(46, 98)">
+    <rect x="0" y="-22" width="236" height="24" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="14" cy="-10" r="4" fill="#059669"/>
+    <text x="26" y="-6" fill="#0369A1" font-family="Consolas, monospace" font-size="11.5" font-weight="600">
+      ZERO UNDER-DEFINED SKETCHES
+    </text>
+
+    <text x="0" y="44" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.6">
+      solidworks-modeling
+    </text>
+    <rect x="0" y="58" width="260" height="3.5" rx="2" fill="url(#accent)"/>
+
+    <text x="0" y="92" fill="#1E293B" font-family="'Segoe UI', -apple-system, sans-serif" font-size="17" font-weight="600">
+      Deterministic, Anti-AI SolidWorks CAD Pipeline for Any LLM Tier
+    </text>
+    <text x="0" y="118" fill="#475569" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13.5">
+      Fully Defined Human-Style Sketches · Physical DragOperator Mates · GB A3 Drawings · Portable Packaging
+    </text>
+
+    <!-- Metric Pills -->
+    <g transform="translate(0, 146)">
+      <rect x="0" y="0" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="14" y="18" fill="#0284C7" font-family="Consolas, monospace" font-size="14" font-weight="700">STATUS == 3</text>
+      <text x="14" y="34" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="11">100% Black Sketches</text>
+
+      <rect x="164" y="0" width="156" height="44" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="178" y="18" fill="#059669" font-family="Consolas, monospace" font-size="14" font-weight="700">INTERF == 0</text>
+      <text x="178" y="34" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="11">DragOperator Verified</text>
+
+      <rect x="334" y="0" width="164" height="44" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="348" y="18" fill="#2563EB" font-family="Consolas, monospace" font-size="14" font-weight="700">12 COM FIXES</text>
+      <text x="348" y="34" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="11">Wrapped in sw_kit.py</text>
+
+      <rect x="512" y="0" width="160" height="44" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="526" y="18" fill="#B45309" font-family="Consolas, monospace" font-size="14" font-weight="700">PNG VISUAL QA</text>
+      <text x="526" y="34" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="11">GB/T 4458 &amp; 10609.2</text>
+    </g>
+  </g>
+
+  <!-- Right Isometric CAD Assembly Blueprint Graphic -->
+  <g transform="translate(805, 86)">
+    <!-- Outer Technical Frame -->
+    <rect x="0" y="0" width="348" height="214" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="14" y="20" fill="#475569" font-family="Consolas, monospace" font-size="10">ISO VIEW // SCALE 1:1 // FIRST-ANGLE</text>
+    <line x1="12" y1="28" x2="336" y2="28" stroke="#E2E8F0" stroke-width="0.9"/>
+
+    <!-- Isometric Base Plate -->
+    <polygon points="48,154 178,196 306,144 176,104" fill="url(#accentSoft)" stroke="#0284C7" stroke-width="1.5"/>
+    <polygon points="48,154 178,196 178,205 48,163" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.2"/>
+    <polygon points="178,196 306,144 306,153 178,205" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2"/>
+
+    <!-- Left Support Block -->
+    <polygon points="74,142 128,160 128,104 74,86" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+    <polygon points="128,160 144,153 144,97 128,104" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.2"/>
+    <polygon points="74,86 128,104 144,97 90,79" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+
+    <!-- Dual Guide Rods -->
+    <line x1="112" y1="124" x2="246" y2="74" stroke="#059669" stroke-width="6" stroke-linecap="round" opacity="0.82"/>
+    <line x1="132" y1="134" x2="266" y2="84" stroke="#059669" stroke-width="6" stroke-linecap="round" opacity="0.95"/>
+
+    <!-- Center Slider Block -->
+    <polygon points="154,116 206,134 206,96 154,78" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.6"/>
+    <polygon points="206,134 238,121 238,83 206,96" fill="#7DD3FC" stroke="#0284C7" stroke-width="1.4"/>
+    <polygon points="154,78 206,96 238,83 186,65" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4"/>
+    <!-- Top holes on slider -->
+    <ellipse cx="186" cy="80" rx="5" ry="2.8" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.1"/>
+    <ellipse cx="206" cy="87" rx="5" ry="2.8" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.1"/>
+
+    <!-- Right Support Block -->
+    <polygon points="224,84 278,102 278,158 224,140" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4" opacity="0.92"/>
+    <polygon points="278,102 294,95 294,151 278,158" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.2"/>
+    <polygon points="224,84 278,102 294,95 240,77" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+
+    <!-- Dimension Callouts & Stroke Arrows -->
+    <line x1="152" y1="54" x2="224" y2="54" stroke="#B45309" stroke-width="1.3" stroke-dasharray="3,2"/>
+    <polygon points="152,54 159,51 159,57" fill="#B45309"/>
+    <polygon points="224,54 217,51 217,57" fill="#B45309"/>
+    <text x="188" y="48" text-anchor="middle" fill="#B45309" font-family="Consolas, monospace" font-size="10.5" font-weight="700">1-DOF LIMIT MATE</text>
+
+    <!-- Corner Coordinate Triad -->
+    <g transform="translate(26, 192)">
+      <line x1="0" y1="0" x2="20" y2="0" stroke="#DC2626" stroke-width="1.4"/>
+      <line x1="0" y1="0" x2="0" y2="-20" stroke="#059669" stroke-width="1.4"/>
+      <line x1="0" y1="0" x2="-12" y2="9" stroke="#2563EB" stroke-width="1.4"/>
+      <text x="23" y="3" fill="#DC2626" font-family="Consolas, monospace" font-size="9" font-weight="600">X</text>
+      <text x="-3" y="-23" fill="#059669" font-family="Consolas, monospace" font-size="9" font-weight="600">Y</text>
+      <text x="-21" y="14" fill="#2563EB" font-family="Consolas, monospace" font-size="9" font-weight="600">Z</text>
+    </g>
+  </g>
+</svg>

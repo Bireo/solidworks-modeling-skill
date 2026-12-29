@@ -1,0 +1,25 @@
+name: Feature Request
+description: Propose a new sw_kit.py helper, drafting standard option, or installer target.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or CAD Workflow Gap
+      description: What part of SolidWorks modeling, assembly, drafting, or installation is currently unsupported or brittle?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the helper signature, gate rule, or CLI flag you would like added.
+    validations:
+      required: true
+
+  - type: input
+    id: standard
+    attributes:
+      label: Target SOLIDWORKS Version / Drafting Standard
+      placeholder: "e.g., SOLIDWORKS 2024, ISO 128 / ASME Y14.5 / GB/T 4458"

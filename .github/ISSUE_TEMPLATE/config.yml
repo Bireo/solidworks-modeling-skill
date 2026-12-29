@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Check Known SolidWorks COM Pitfalls
+    url: https://github.com/Bireo/solidworks-modeling-skill/blob/main/skills/solidworks-modeling/references/pitfalls.md
+    about: Review the 12 documented pywin32 / SolidWorks COM failure modes before filing a bug.
+  - name: Installation & Quickstart Guide
+    url: https://github.com/Bireo/solidworks-modeling-skill#install
+    about: Setup instructions for Antigravity, Claude Code, Codex, and Cursor.

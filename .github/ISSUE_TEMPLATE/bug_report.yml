@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a COM error, gate failure, drawing layout defect, or installer bug.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Concise description of the failure and expected behavior.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: gate
+    attributes:
+      label: Stage / Gate
+      options:
+        - Installer (install.ps1 / install.py)
+        - Gate 0 (Pre-Modeling / Probe)
+        - Gate 1 (Part & Sketch Definition)
+        - Gate 2 (Modeling Hygiene)
+        - Gate 3 (Assembly / IDragOperator)
+        - Gate 4 (GB Engineering Drawing / BOM)
+        - Gate 5 (Packaging & Portability)
+        - Documentation / Other
+    validations:
+      required: true
+
+  - type: input
+    id: solidworks_version
+    attributes:
+      label: SOLIDWORKS Version & Revision
+      placeholder: "e.g., SOLIDWORKS 2026 SP0 (Rev 34.0.0), Chinese UI"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Python, and Agent Client
+      placeholder: "e.g., Windows 11 24H2, Python 3.11.9, pywin32 308, Claude Code"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run ...
+        2. Call sw_kit....
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Traceback / Probe Output
+      description: Paste relevant Python tracebacks, COM error codes, or `quickstart_part_check.py` output.
+      render: text
