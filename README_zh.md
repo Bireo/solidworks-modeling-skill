@@ -1,10 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-banner.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-banner-light.svg" />
-  <img src="./assets/hero-banner.svg" alt="solidworks-modeling skill banner" width="100%" />
-</picture>
+<img src="./assets/hero-banner-dark.png" alt="solidworks-modeling skill banner" width="100%" />
 
 <p>
   <a href="./README.md"><img src="https://img.shields.io/badge/English-475569?style=flat-square" alt="English" /></a>

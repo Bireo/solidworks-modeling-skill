@@ -38,8 +38,7 @@ jobs:
               "install.py",
               "README.md",
               "README_zh.md",
-              "assets/hero-banner.svg",
-              "assets/hero-banner-light.svg",
+              "assets/hero-banner-dark.png",
               "assets/pipeline-gates.svg",
               "assets/pipeline-gates-light.svg",
           ]
